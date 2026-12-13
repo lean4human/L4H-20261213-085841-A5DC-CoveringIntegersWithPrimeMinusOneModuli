@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "finitely many pairwise distinct moduli $m_1,\\ldots,m_k$ and one integer residue $a_i$ for each $m_i$",
+      "id": "finite-family",
+      "lean_fragment": "∃ (k : ℕ) (m : Fin k → ℕ) (a : Fin k → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The moduli are pairwise distinct",
+      "id": "distinct-moduli",
+      "lean_fragment": "Function.Injective m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each index $i$, the modulus is $m_i=p_i-1$ for a prime integer $p_i\\ge 5$.",
+      "id": "prime-minus-one",
+      "lean_fragment": "(∀ i : Fin k, ∃ p : ℕ, Nat.Prime p ∧ 5 ≤ p ∧ m i = p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $x\\in\\mathbb{Z}$ satisfies $x\\equiv a_i\\pmod{m_i}$ for at least one index $i$",
+      "id": "integer-coverage",
+      "lean_fragment": "(∀ x : ℤ, ∃ i : Fin k, (↑(m i) : ℤ) ∣ (x - a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the residue classes may overlap.",
+      "id": "overlap-allowed",
+      "lean_fragment": "∃ i : Fin k, (↑(m i) : ℤ) ∣ (x - a i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-39556d03b9660e1bb276327f77750b5cfbf38311",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes a finite family with one residue for each distinct modulus and requires it to cover all integers. A proof would establish that such a family exists. A disproof would establish that every permitted finite family misses an integer.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. John Selfridge found a covering for the version that allows the prime three. Rafik Zeraoulia and Daniel Veljjanoski reported lower bounds on the least common multiple. The research note by idealombrer proves the parity equivalence and gives further necessary conditions. The Formal Conjectures Authors stated the original question in Lean.",
+      "motivation": "The problem asks whether a finite set of congruences can reach every integer when each modulus is one less than a prime of at least five and each modulus can be used only once. Every admissible modulus is even, so any construction must use disjoint sets of moduli to cover the even and odd integers.",
+      "statement": "Does there exist a finite covering system of the integers in which every modulus is one less than a prime of at least $5$? In other words, can one choose finitely many pairwise distinct moduli $m_1,\\ldots,m_k$ and one integer residue $a_i$ for each $m_i$ so that every $x\\in\\mathbb{Z}$ satisfies $x\\equiv a_i\\pmod{m_i}$ for at least one index $i$?",
+      "title": "Erdős Problem 273 on covering systems with prime-minus-one moduli"
+    },
+    "zh": {
+      "contribution": "Lean 把每个互异模数和一个整数剩余类代表配对，要求所得有限族覆盖全体整数。证明将确立这种覆盖系的存在。否证将确立每一个符合模数条件的有限族都遗漏至少一个整数。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 在一九八零年的合著中提出原题。John Selfridge 给出了允许素数三时的覆盖。Rafik Zeraoulia 与 Daniel Veljjanoski 报告了模数最小公倍数的下界。idealombrer 的研究笔记证明了奇偶改写的等价性并给出其他必要条件。Formal Conjectures 作者团队给出了原问的 Lean 陈述。",
+      "motivation": "题目问，当模数只能取至少为五的素数减一且每个模数最多使用一次时，有限个同余类能否覆盖全体整数。允许的模数都是偶数，因此任何构造都需要用两组互不共用的模数分别覆盖偶数和奇数。",
+      "statement": "是否存在一个整数的有限覆盖系，其中每个模数都等于某个至少为 $5$ 的素数减一？也就是说，能否选取有限个两两不同的模数 $m_1,\\ldots,m_k$，为每个 $m_i$ 选一个整数剩余类代表 $a_i$，使每个 $x\\in\\mathbb{Z}$ 都至少对一个指标 $i$ 满足 $x\\equiv a_i\\pmod{m_i}$？",
+      "title": "Erdős 第 273 题的素数减一模数覆盖系"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085841-A5DC-CoveringIntegersWithPrimeMinusOneModuli",
+  "review_scope": {
+    "boundary_cases": "最小允许素数是五，给出模数四。素数三给出的模数二只在放宽版中出现。空族在整数零处失去覆盖见证，交叠和负余数都是允许情形。",
+    "correspondence": {
+      "conclusion": "闭合命题询问这种有限族是否存在。证明须确立存在性。其否定在经典逻辑下等价于每组满足模数条件的有限族都存在一个漏掉的整数。",
+      "correspondence": "将原文有限族重编号后可得到两函数，以整数整除表达同余。反向依单射对模数排序即可恢复原书中的严格递增形式。固定 Formal Conjectures 的有限陪集形式经相同重编号、正模数的主理想唯一性及整数差整除，也得到同一闭合命题。",
+      "definitions": "覆盖系是有限个整数剩余类，正模数彼此不同，每个整数至少命中一次。Lean 以 Fin k 上的模数和代表函数表达该族。",
+      "hypotheses": "各正模数为某个至少五的素数减一，一模数只配一个代表。允许类之间相交。候选的长度、素数和最小公倍数均无固定上界。",
+      "reviewer": "site-review-XE-honZssLo98SyPl4rYe83EM7tBHBWKoQHSm9wg2Ac",
+      "scope": "独立保留素数至少五的开放原问。奇偶改写等价地要求两个采用准许半模数且互不共用模数的整数覆盖系。允许素数三的周期构造和文献的有限搜索都各有单独范围。",
+      "source_statement": "Erdős 与 Graham 的 1980 年原书第 3 节，印本第 24 页，问 “Can one choose all the nᵢ to be of the form p − 1 for p prime and at least 5?”。有限性在同页明示，覆盖定义在页首。"
+    },
+    "dependencies": "目标只导入 Mathlib 并直接使用有限索引、自然数素性和整数整除。文献及固定上游声明建立来源、等价和部分结果的依据，未作为目标的额外假设。",
+    "domains": "大小及模数取自然数，索引取 Fin k，素数见证取自然数，代表和被覆盖对象均取整数。正模数强制转换为整数后用于整除。",
+    "nonvacuity": "存在合法的单项族，例如模数四、代表零，但它漏掉整数一。候选的局部合法性与覆盖是否成立分别由合取条件检验。",
+    "preparer": "site-publication-39556d03b9660e1bb276327f77750b5cfbf38311",
+    "reviewer": "site-review-XE-honZssLo98SyPl4rYe83EM7tBHBWKoQHSm9wg2Ac",
+    "source_sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2",
+    "target_digest": "583c721c17331b01badc542daedafa6aab793ddba884a7d77e75a28ef5eb9671"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 3, Covering Congruences, printed page 24. The last question in the paragraph that ends with Selfridge’s example.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question. Selfridge found a covering when the prime three is allowed. Rafik Zeraoulia and Daniel Veljjanoski excluded bounded ranges of the least common multiple. The Formal Conjectures Authors stated the original question in Lean.",
+    "revision": "39556d03b9660e1bb276327f77750b5cfbf38311",
+    "sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2"
+  },
+  "source_digest": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2",
+  "sources": {
+    "README.md": {
+      "sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ (k : ℕ) (m : Fin k → ℕ) (a : Fin k → ℤ),\n  Function.Injective m ∧\n  (∀ i : Fin k, ∃ p : ℕ, Nat.Prime p ∧ 5 ≤ p ∧ m i = p - 1) ∧\n  (∀ x : ℤ, ∃ i : Fin k, (↑(m i) : ℤ) ∣ (x - a i))\n)\n",
+    "state": "preparing",
+    "target_digest": "583c721c17331b01badc542daedafa6aab793ddba884a7d77e75a28ef5eb9671"
+  },
+  "target_id": "proposition"
+}

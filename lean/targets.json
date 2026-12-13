@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "583c721c17331b01badc542daedafa6aab793ddba884a7d77e75a28ef5eb9671",
-      "source": {
-        "revision": "39556d03b9660e1bb276327f77750b5cfbf38311",
-        "path": "README.md",
-        "sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 3, Covering Congruences, printed page 24. The last question in the paragraph that ends with Selfridge’s example.",
-        "prior_credit": "Erdős and Graham posed the question. Selfridge found a covering when the prime three is allowed. Rafik Zeraoulia and Daniel Veljjanoski excluded bounded ranges of the least common multiple. The Formal Conjectures Authors stated the original question in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a finite covering system of the integers in which every modulus is one less than a prime of at least $5$? In other words, can one choose finitely many pairwise distinct moduli $m_1,\\ldots,m_k$ and one integer residue $a_i$ for each $m_i$ so that every $x\\in\\mathbb{Z}$ satisfies $x\\equiv a_i\\pmod{m_i}$ for at least one index $i$?",
@@ -36,7 +23,44 @@
           "title": "Erdős 第 273 题的素数减一模数覆盖系",
           "value": "形式化明确限定了可用模数与覆盖范围，使具体构造和一般性不可能证明都可核验。每个允许的模数最多使用一次，所选剩余类需覆盖全体整数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "最小允许素数是五，给出模数四。素数三给出的模数二只在放宽版中出现。空族在整数零处失去覆盖见证，交叠和负余数都是允许情形。",
+        "correspondence": {
+          "conclusion": "闭合命题询问这种有限族是否存在。证明须确立存在性。其否定在经典逻辑下等价于每组满足模数条件的有限族都存在一个漏掉的整数。",
+          "correspondence": "将原文有限族重编号后可得到两函数，以整数整除表达同余。反向依单射对模数排序即可恢复原书中的严格递增形式。固定 Formal Conjectures 的有限陪集形式经相同重编号、正模数的主理想唯一性及整数差整除，也得到同一闭合命题。",
+          "definitions": "覆盖系是有限个整数剩余类，正模数彼此不同，每个整数至少命中一次。Lean 以 Fin k 上的模数和代表函数表达该族。",
+          "hypotheses": "各正模数为某个至少五的素数减一，一模数只配一个代表。允许类之间相交。候选的长度、素数和最小公倍数均无固定上界。",
+          "reviewer": "site-review-XE-honZssLo98SyPl4rYe83EM7tBHBWKoQHSm9wg2Ac",
+          "scope": "独立保留素数至少五的开放原问。奇偶改写等价地要求两个采用准许半模数且互不共用模数的整数覆盖系。允许素数三的周期构造和文献的有限搜索都各有单独范围。",
+          "source_statement": "Erdős 与 Graham 的 1980 年原书第 3 节，印本第 24 页，问 “Can one choose all the nᵢ to be of the form p − 1 for p prime and at least 5?”。有限性在同页明示，覆盖定义在页首。"
+        },
+        "dependencies": "目标只导入 Mathlib 并直接使用有限索引、自然数素性和整数整除。文献及固定上游声明建立来源、等价和部分结果的依据，未作为目标的额外假设。",
+        "domains": "大小及模数取自然数，索引取 Fin k，素数见证取自然数，代表和被覆盖对象均取整数。正模数强制转换为整数后用于整除。",
+        "evidence": {
+          "audit_sha256": "bc56cc36bba1fe611147889480739db82a9004e14a879a8ee4465e80094eee84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2bd2ac33c0f86f121d4bc155fba080a70ab0053f89ee801aa864dbd26284a406"
+        },
+        "nonvacuity": "存在合法的单项族，例如模数四、代表零，但它漏掉整数一。候选的局部合法性与覆盖是否成立分别由合取条件检验。",
+        "preparer": "site-publication-39556d03b9660e1bb276327f77750b5cfbf38311",
+        "reviewer": "site-review-XE-honZssLo98SyPl4rYe83EM7tBHBWKoQHSm9wg2Ac",
+        "source_sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2",
+        "target_digest": "583c721c17331b01badc542daedafa6aab793ddba884a7d77e75a28ef5eb9671"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 3, Covering Congruences, printed page 24. The last question in the paragraph that ends with Selfridge’s example.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the question. Selfridge found a covering when the prime three is allowed. Rafik Zeraoulia and Daniel Veljjanoski excluded bounded ranges of the least common multiple. The Formal Conjectures Authors stated the original question in Lean.",
+        "revision": "39556d03b9660e1bb276327f77750b5cfbf38311",
+        "sha256": "6a0e71f1b5788926dc9f413bee296b22521d3ee1b02b1b139ccaf7700d0e37f2"
+      },
+      "state": "ready",
+      "target_digest": "583c721c17331b01badc542daedafa6aab793ddba884a7d77e75a28ef5eb9671"
     }
   }
 }
